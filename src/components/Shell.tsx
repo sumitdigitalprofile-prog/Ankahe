@@ -21,7 +21,8 @@ export function Shell({ children, rail }: { children: ReactNode; rail: ReactNode
   const library = { label: 'Library', icon: BookMarked, path: '/library' }
   const profile = { label: 'Profile', icon: UserRound, path: user ? '/writers/' + user.username : '/login' }
   const write = { label: 'Write', icon: Feather, path: '/write' }
-  const mark = import.meta.env.BASE_URL + 'art/wordmark.webp'
+  const art = import.meta.env.BASE_URL + 'art/'
+  const mark = art + 'wordmark.webp'
 
   return (
     <div className="shell">
@@ -52,7 +53,9 @@ export function Shell({ children, rail }: { children: ReactNode; rail: ReactNode
 
       <header className="mobile-header">
         <Link to="/" aria-label="Ankahe home"><img className="nav-wordmark" src={mark} alt="" width="70" height="50" /></Link>
-        <Link className="mobile-heritage" to="/virasat"><Landmark size={17} strokeWidth={1.7} aria-hidden="true" /> Virasat</Link>
+        <NavLink className="mobile-heritage" to={virasat.path} aria-label={virasat.label}>
+          <img src={art + 'virasat-small.webp'} width="90" height="60" alt="" />
+        </NavLink>
       </header>
 
       <div className="reading-layout">

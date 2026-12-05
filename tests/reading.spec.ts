@@ -31,11 +31,20 @@ test('reading room, navigation, search and filters', async ({ page }, testInfo) 
   expect(pageErrors).toEqual([])
 })
 
-test('Virasat features the requested poets and connects readers to their work', async ({ page, request }) => {
-  await page.goto('/virasat')
-  const logo = page.locator('.virasat-logo')
-  await expect(logo).toBeVisible()
-  await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+test('Virasat features the requested poets and connects readers to their work', async ({ page, request }, testInfo) => {
+  if (testInfo.project.name === 'mobile') {
+    await page.goto('/')
+    const archiveLink = page.getByRole('banner').getByRole('link', { name: 'Virasat', exact: true })
+    const logo = archiveLink.locator('img')
+    await expect(logo).toBeVisible()
+    await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+    await archiveLink.click()
+    await expect(archiveLink).toHaveAttribute('aria-current', 'page')
+  } else {
+    await page.goto('/virasat')
+  }
+  await expect(page.getByRole('heading', { name: 'Virasat', exact: true })).toBeVisible()
+  await expect(page.getByRole('main').locator('img[src*="virasat"]')).toHaveCount(0)
   const featured = page.getByRole('region', { name: 'Featured poets' })
   await expect(featured.getByRole('heading', { level: 3 })).toHaveText([
     'Jaun Elia', 'Mirza Ghalib', 'Gulzar', 'Ahmad Faraz', 'Faiz Ahmed Faiz',

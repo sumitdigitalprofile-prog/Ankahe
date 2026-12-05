@@ -18,16 +18,8 @@ function ArchiveList({ entries }: { entries: Poet[] }) {
 }
 
 export function Virasat() {
-  const art = import.meta.env.BASE_URL + 'art/'
   return <>
-    <header className="archive-header">
-      <p className="eyebrow">The literary archive</p>
-      <h1>
-        <span className="sr-only">Virasat</span>
-        <img className="virasat-logo" src={art + 'virasat.webp'} srcSet={art + 'virasat-small.webp 450w, ' + art + 'virasat.webp 920w'} sizes="(max-width: 480px) 91vw, 440px" width={920} height={613} alt="" fetchPriority="high" />
-      </h1>
-      <p className="archive-subtitle">The poets whose words found their way to us.</p>
-    </header>
+    <Heading title="Virasat" subtitle="The poets whose words found their way to us." eyebrow="The literary archive" />
     <section aria-labelledby="featured-poets"><h2 className="section-title" id="featured-poets">Featured poets</h2><ArchiveList entries={featuredPoets} /></section>
     <section aria-labelledby="more-poets"><h2 className="section-title" id="more-poets">More poets</h2><ArchiveList entries={otherPoets} /></section>
   </>
