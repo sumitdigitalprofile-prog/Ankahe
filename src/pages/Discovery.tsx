@@ -4,6 +4,7 @@ import { Search } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { FeaturedPoem, Ornament, PoemCard } from '../components/Poetry'
 import { Empty, ErrorNote, Heading, SignInLink } from '../components/UI'
+import { poetPath, poets } from '../data/poets'
 import { filterPoems, poems, topics } from '../data/poetry'
 import type { Topic } from '../data/poetry'
 import { toPoem } from '../lib/api'
@@ -87,6 +88,10 @@ export function Explore() {
   const writers = useResource<{ users: Reader[]; hasMore: boolean }>(connected && query.trim() ? '/users?q=' + encodeURIComponent(query) + '&page=' + page : null)
   const filtered = page === 1 ? filterPoems(query, topic ?? null, false) : []
   const all = [...(result.data?.posts.map(toPoem) ?? []), ...filtered]
+  const poetQuery = query.trim().toLocaleLowerCase()
+  const matchingPoets = page === 1 && !topic && poetQuery
+    ? poets.filter((poet) => poet.name.toLocaleLowerCase().includes(poetQuery))
+    : []
   return <>
     <Heading title="Explore" subtitle="Find a line that stays with you." />
     <SearchForm key={query + topic} initial={query} topic={topic} />
@@ -95,9 +100,13 @@ export function Explore() {
       {topics.map((item) => <Link key={item} className="topic" aria-current={topic === item ? 'true' : undefined} to={'/explore?' + new URLSearchParams({ topic: item, ...(query ? { q: query } : {}) })}>{item}</Link>)}
     </div>
     <ErrorNote message={result.error || writers.error} />
+    {matchingPoets.length > 0 && <section className="panel" aria-labelledby="matching-poets"><h2 id="matching-poets">Virasat poets</h2><ul className="writer-list">
+      {matchingPoets.map((poet) => <li key={poet.name}><Link to={poetPath(poet.name)}>{poet.name} <small>{poet.theme ?? poet.tradition}</small></Link></li>)}
+    </ul></section>}
     {!!writers.data?.users.length && <section className="panel"><h2>Writers</h2><ul className="writer-list">{writers.data.users.map((writer) => <li key={writer.id}><Link to={'/writers/' + writer.username}>{writer.displayName} <small>@{writer.username}</small></Link></li>)}</ul></section>}
     {all.length > 0 ? all.map((poem) => <PoemCard key={poem.id} poem={poem} />) :
-      result.pending ? <p role="status">Searching…</p> : <Empty title="No matching poems"><p>Try another line, author, or feeling.</p><Link className="secondary-button" to="/explore">Clear filters</Link></Empty>}
+      result.pending ? <p role="status">Searching…</p> :
+      !matchingPoets.length && !writers.data?.users.length && <Empty title="No matching poems"><p>Try another line, author, or feeling.</p><Link className="secondary-button" to="/explore">Clear filters</Link></Empty>}
     <Pagination page={page} hasMore={result.data?.hasMore || writers.data?.hasMore} onPage={(next) => {
       const updated = new URLSearchParams(params)
       updated.set('page', String(next))

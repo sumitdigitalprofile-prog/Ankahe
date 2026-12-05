@@ -1,12 +1,9 @@
 import { Avatar } from './UI'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { poets, topics } from '../data/poetry'
+import { featuredPoets, poetPath } from '../data/poets'
+import { topics } from '../data/poetry'
 import type { Topic } from '../data/poetry'
-
-export function poetPath(name: string) {
-  return '/virasat/' + name.toLowerCase().replaceAll(' ', '-')
-}
 
 export function ReadingRail({ activeTopic }: { activeTopic: Topic | null }) {
   return (
@@ -16,11 +13,11 @@ export function ReadingRail({ activeTopic }: { activeTopic: Topic | null }) {
         <h2 id="virasat-title"><Link to="/virasat">Virasat</Link> <span lang="hi">विरासत</span></h2>
         <p className="section-description">Meet the poets. Read their work.</p>
         <ul className="poets-list">
-          {poets.slice(0, 3).map((poet) => (
+          {featuredPoets.slice(0, 3).map((poet) => (
             <li key={poet.name}>
               <Link className="poet-link" to={poetPath(poet.name)}>
                 <Avatar src={poet.portrait} size={46} />
-                <span><strong>{poet.name}</strong><small>{poet.years} · {poet.tradition}</small></span>
+                <span><strong>{poet.name}</strong><small>{poet.theme ?? poet.tradition}</small></span>
                 <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.6} />
               </Link>
             </li>

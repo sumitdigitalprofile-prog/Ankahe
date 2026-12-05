@@ -189,7 +189,7 @@ const avatarInput = z.string().max(160_000).refine((value) => {
 }, 'Use a valid WebP profile image.')
 api.patch('/account', requireUser, async (req, res) => {
   const input = read(z.object({ displayName: z.string().trim().min(1).max(60), biography: z.string().trim().max(280), avatar: avatarInput }), req.body)
-  const user = await User.findByIdAndUpdate(authorId(res), input, { new: true })
+  const user = await User.findByIdAndUpdate(authorId(res), input, { returnDocument: 'after' })
   if (!user) throw new BadRequest(404, 'Account not found.')
   res.json({ user: viewerUser(user) })
 })

@@ -1,6 +1,8 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
 
-test('a writer registers, publishes, comments, bookmarks, and edits', async ({ page }) => {
+test('a writer registers, publishes, comments, bookmarks, and edits', async ({ page }, testInfo) => {
   const username = 'journal_' + Date.now().toString(36)
   await page.goto('/write', { waitUntil: 'domcontentloaded' })
   await expect(page).toHaveURL(/\/login$/)
@@ -28,7 +30,7 @@ test('a writer registers, publishes, comments, bookmarks, and edits', async ({ p
   await page.getByLabel('Your comment').fill('A long night, beautifully held.')
   await page.getByRole('button', { name: 'Post comment' }).click()
   await expect(page.getByText('A long night, beautifully held.')).toBeVisible()
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Library' }).click()
+  await page.getByRole('navigation', { name: testInfo.project.name === 'mobile' ? 'Mobile navigation' : 'Main navigation' }).getByRole('link', { name: 'Library' }).click()
   await expect(page.getByRole('link', { name: 'Testing the evening' })).toBeVisible()
   await page.getByRole('link', { name: 'Testing the evening' }).click()
   await page.getByRole('link', { name: 'Edit poem' }).click()
@@ -41,7 +43,8 @@ test('a writer registers, publishes, comments, bookmarks, and edits', async ({ p
   await expect(page.getByRole('heading', { name: 'The Reading Room' })).toBeVisible()
 })
 
-test('public access, protected actions, follows, and idempotent reactions', async ({ playwright, baseURL }) => {
+test('public access, protected actions, follows, and idempotent reactions', async ({ playwright, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'This check exercises the shared API directly.')
   const origin = baseURL!
   const reader = await playwright.request.newContext({ baseURL: origin, extraHTTPHeaders: { Origin: origin } })
   const author = await playwright.request.newContext({ baseURL: origin, extraHTTPHeaders: { Origin: origin } })
@@ -64,12 +67,96 @@ test('public access, protected actions, follows, and idempotent reactions', asyn
     expect((await reader.put('/api/posts/' + id + '/like')).status()).toBe(204)
     expect((await reader.put('/api/posts/' + id + '/like')).status()).toBe(204)
     expect((await reader.get('/api/posts/' + id + '/activity').then((response) => response.json())).likes).toBe(1)
+    expect((await reader.delete('/api/posts/' + id + '/like')).status()).toBe(204)
+    expect((await reader.get('/api/posts/' + id + '/activity').then((response) => response.json())).likes).toBe(0)
+    expect((await reader.delete('/api/users/author' + suffix + '/follow')).status()).toBe(204)
+    expect((await reader.get('/api/posts?feed=following').then((response) => response.json())).posts).toEqual([])
     expect((await reader.post('/api/reports', { data: { target: id, type: 'post', reason: 'copyright', detail: 'Review the supplied test source.' } })).status()).toBe(201)
     expect((await reader.get('/api/moderation')).status()).toBe(403)
     expect((await reader.post('/api/auth/logout')).status()).toBe(204)
     expect((await reader.get('/api/auth/me').then((response) => response.json())).user).toBeNull()
   } finally {
     await reader.dispose()
+    await author.dispose()
+  }
+})
+
+test('profile settings, uploaded picture, password recovery, sign-in, and account deletion', async ({ page, baseURL }) => {
+  const username = 'profile_' + Date.now().toString(36)
+  const email = username + '@example.test'
+  await page.goto('/signup')
+  await page.getByLabel('Display name').fill('Ankahe Reader')
+  await page.getByLabel('Username').fill(username)
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Password').fill('original-test-password')
+  await page.getByRole('checkbox', { name: /I agree/ }).check()
+  await page.getByRole('button', { name: 'Create account' }).click()
+  await expect(page).toHaveURL('/')
+
+  await page.goto('/settings')
+  await page.getByLabel('Profile picture').setInputFiles('public/art/icon.webp')
+  await expect(page.locator('main img.avatar')).toHaveAttribute('src', /^data:image\/webp;/)
+  await page.getByLabel('Display name').fill('Evening Reader')
+  await page.getByLabel('Biography').fill('I read one poem at dusk.')
+  await page.getByRole('button', { name: 'Save profile' }).click()
+  await expect(page.getByText('Profile updated.')).toBeVisible()
+  await page.goto('/writers/' + username)
+  await expect(page.getByRole('heading', { name: 'Evening Reader' })).toBeVisible()
+  await expect(page.getByText('I read one poem at dusk.')).toBeVisible()
+
+  await page.getByRole('link', { name: 'Edit profile' }).click()
+  await page.getByRole('button', { name: 'Sign out' }).click()
+  await expect(page).toHaveURL('/')
+  await page.goto('/forgot')
+  await page.getByLabel('Email').fill(email)
+  await page.getByRole('button', { name: 'Send recovery link' }).click()
+  await expect(page.getByText(/a recovery link will arrive/)).toBeVisible()
+
+  const emailBody = await readFile(join(process.env.ANKAHE_TEST_MAILBOX!, email + '.eml'), 'utf-8')
+  const reset = emailBody.replace(/=\r?\n/g, '').match(/\/reset#[0-9a-f]{64}/)?.[0]
+  expect(reset).toBeDefined()
+  await page.goto(new URL(reset!, baseURL).href)
+  await page.getByLabel('Password').fill('replacement-test-password')
+  await page.getByRole('button', { name: 'Update password' }).click()
+  await expect(page.getByText(/Your password was updated/)).toBeVisible()
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Password').fill('replacement-test-password')
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await expect(page).toHaveURL('/')
+
+  await page.goto('/settings')
+  await page.getByText('Delete account', { exact: true }).click()
+  await page.getByLabel('Confirmation').fill('DELETE')
+  await page.getByRole('button', { name: 'Delete account permanently' }).click()
+  await expect(page).toHaveURL('/')
+  expect((await page.request.get('/api/users/' + username)).status()).toBe(404)
+})
+
+test('moderators can review and hide reported writing', async ({ page, playwright, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'This checks the shared moderation workflow on desktop.')
+  const origin = baseURL!
+  const author = await playwright.request.newContext({ baseURL: origin, extraHTTPHeaders: { Origin: origin } })
+  try {
+    const username = 'review_' + Date.now().toString(36)
+    expect((await author.post('/api/auth/register', {
+      data: { username, displayName: 'Review Test', email: username + '@example.test', password: 'review-test-password', acceptTerms: true },
+    })).status()).toBe(201)
+    const result = await author.post('/api/posts', { data: { title: 'Moderation fixture', content: 'A poem used in moderation tests.', lang: 'en', form: 'Poem', topic: 'Dosti', original: true, postcard: false } })
+    expect(result.status()).toBe(201)
+    const { id } = await result.json()
+    expect((await author.post('/api/reports', { data: { target: id, type: 'post', reason: 'other', detail: 'Moderation fixture to hide.' } })).status()).toBe(201)
+    await page.goto('/login')
+    await page.getByLabel('Email').fill('moderator@example.test')
+    await page.getByLabel('Password').fill('moderator-test-only')
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+    await expect(page).toHaveURL('/')
+    await page.goto('/moderation')
+    const report = page.getByRole('article').filter({ hasText: 'Moderation fixture to hide.' })
+    await report.getByRole('button', { name: 'Hide content' }).click()
+    await expect(report).toHaveCount(0)
+    await page.goto('/poems/' + id)
+    await expect(page.getByRole('heading', { name: 'Poem unavailable' })).toBeVisible()
+  } finally {
     await author.dispose()
   }
 })

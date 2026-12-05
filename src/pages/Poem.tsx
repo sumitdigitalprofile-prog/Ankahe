@@ -28,7 +28,10 @@ export function PoemDetail() {
   const [busy, setBusy] = useState(false)
   const hash = useLocation().hash
   useEffect(() => {
-    if (poem && hash === '#comments') document.getElementById('comments')?.scrollIntoView()
+    if (!poem || hash !== '#comments') return
+    const comments = document.getElementById('comments')
+    comments?.focus({ preventScroll: true })
+    comments?.scrollIntoView({ block: 'start' })
   }, [poem?.id, hash])
   if (pending) return <p role="status">Opening poem…</p>
   if (!poem) return <Empty title="Poem unavailable"><ErrorNote message={error} /><Link to="/explore">Browse poems</Link></Empty>
@@ -49,7 +52,7 @@ export function PoemDetail() {
       </> : <button className="secondary-button" onClick={() => setConfirmation(true)}>Delete poem</button>}
       <ErrorNote message={actionError} />
     </div>}
-    <section className="panel" id="comments" aria-labelledby="comments-title">
+    <section className="panel" id="comments" aria-labelledby="comments-title" tabIndex={-1}>
       <h2 id="comments-title">Comments</h2>
       {connected ? <Comments key={poem.id} id={poem.id} /> : <p>Comments are unavailable while the API is offline.</p>}
     </section>

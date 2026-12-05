@@ -56,7 +56,8 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 }
 .sidebar :focus-visible { outline-color: var(--color-aged-paper); }
 .brand { display: grid; justify-items: center; width: 100%; gap: 12px; padding-bottom: 25px; margin-bottom: 26px; border-bottom: 1px solid var(--sidebar-rule); }
-.brand img { border: 1px solid #bf9874; border-radius: 2px; }
+.wordmark-filter { position: absolute; pointer-events: none; }
+.nav-wordmark { filter: url("#wordmark-on-burgundy"); }
 .brand span { color: #f8ebd4; font-family: var(--font-editorial); font-weight: 600; font-size: 1.2rem; letter-spacing: .28em; padding-left: .28em; line-height: 1; }
 .sidebar nav { display: grid; gap: 6px; }
 .nav-link { min-height: 48px; display: flex; align-items: center; gap: 13px; padding-inline: 14px; text-align: start; color: inherit; font-size: .875rem; }
@@ -197,6 +198,14 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
+  .route-content { animation: reveal-route 180ms ease-out; }
+  :is(.nav-link, .topic, .feature-button, .primary-button, .secondary-button, .write-button, .archive-link, .poet-link, .feed-toolbar button, .poem-actions button) {
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+  @keyframes reveal-route {
+    from { opacity: .45; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 
 /* Shared controls and page layouts */
@@ -241,11 +250,22 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .86rem; padding-top: 12px; }
 .writer-list li { padding-block: 9px; border-bottom: 1px solid var(--rule); }
 .writer-list small { color: var(--muted); margin-inline-start: 8px; }
-.archive-link { display: flex; align-items: center; gap: 18px; }
+.archive-list { display: grid; gap: 10px; margin-bottom: 24px; }
+.archive-header { display: grid; justify-items: center; gap: 12px; text-align: center; margin-bottom: 25px; }
+.virasat-logo { width: min(100%, 440px); height: auto; border: 1px solid var(--rule); }
+.archive-subtitle { color: var(--muted); font: italic 600 1.25rem/1.25 var(--font-editorial); }
+.archive-link { display: flex; align-items: center; gap: 16px; margin-bottom: 0; height: 100%; }
 .archive-link:hover { border-color: #9c755b; }
+.archive-link > div { min-width: 0; overflow-wrap: anywhere; }
 .archive-link img, .heritage-profile > img { border-radius: 50%; object-fit: cover; }
-.archive-link h2 { margin-bottom: 2px; }
+.archive-link h3 { font-family: var(--font-editorial); font-weight: 600; font-size: 1.72rem; line-height: 1.1; margin-bottom: 4px; }
 .archive-link p { color: var(--muted); font-size: .92rem; }
+.poet-theme { color: var(--color-burgundy); font-weight: 600; margin-bottom: 8px; }
+.poet-reading-list li + li { border-top: 1px solid var(--rule); }
+.reading-link { display: flex; align-items: center; justify-content: space-between; min-height: 46px; gap: 10px; color: var(--color-burgundy); }
+.reading-link:hover { text-decoration: underline; text-underline-offset: .18em; }
+.reading-link svg { flex: none; }
+@media (min-width: 600px) { .archive-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .heritage-profile > img { margin-bottom: 10px; }
 .heritage-profile h2 { margin-top: 19px; }
 .heritage-profile ul { list-style: disc; padding-inline-start: 1.2rem; }

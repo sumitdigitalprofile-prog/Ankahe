@@ -25,10 +25,23 @@ export function Shell({ children, rail }: { children: ReactNode; rail: ReactNode
 
   return (
     <div className="shell">
+      <svg className="wordmark-filter" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="wordmark-on-burgundy" colorInterpolationFilters="sRGB">
+            {/* Use the darkness of the original ink as opacity, leaving the paper transparent. */}
+            <feColorMatrix type="matrix" values="
+              0 0 0 0 .97
+              0 0 0 0 .92
+              0 0 0 0 .83
+              -.50 -1.60 -.20 2.02 0
+            " />
+          </filter>
+        </defs>
+      </svg>
       <a className="skip-link" href="#reading-room">Skip to content</a>
       <aside className="sidebar">
         <Link className="brand" to="/" aria-label="Ankahe home">
-          <img src={mark} alt="" width="138" height="99" /><span>ANKAHE</span>
+          <img className="nav-wordmark" src={mark} alt="" width="138" height="99" /><span>ANKAHE</span>
         </Link>
         <nav aria-label="Main navigation">
           {[home, explore, virasat, library, profile].map((item) => <NavItem key={item.label} item={item} />)}
@@ -38,7 +51,7 @@ export function Shell({ children, rail }: { children: ReactNode; rail: ReactNode
       </aside>
 
       <header className="mobile-header">
-        <Link to="/" aria-label="Ankahe home"><img src={mark} alt="" width="70" height="50" /></Link>
+        <Link to="/" aria-label="Ankahe home"><img className="nav-wordmark" src={mark} alt="" width="70" height="50" /></Link>
         <Link className="mobile-heritage" to="/virasat"><Landmark size={17} strokeWidth={1.7} aria-hidden="true" /> Virasat</Link>
       </header>
 

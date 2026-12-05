@@ -65,5 +65,8 @@ export const Session = mongoose.model('Session', session)
 export const Recovery = mongoose.model('Recovery', recovery)
 export const Report = mongoose.model('Report', report)
 
-export const demoIds = new Set(['the-unsent-letter', 'dil-e-nadaan', 'khidki-par-shaam', 'gitanjali-35', 'a-place-at-the-table'])
+export const demoIds = new Set([
+  'the-unsent-letter', 'dil-e-nadaan', 'khidki-par-shaam', 'gitanjali-35', 'a-place-at-the-table',
+  'hazaaron-khwaahishen', 'koi-ummeed-bar-nahin-aati', 'aah-ko-chahiye', 'ye-na-thi-hamari-qismat',
+])
 export const objectId = (id: string) => new Types.ObjectId(id)

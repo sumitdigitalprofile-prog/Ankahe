@@ -1,6 +1,6 @@
 import { resolve } from 'node:path'
 import express from 'express'
-import type { ErrorRequestHandler } from 'express'
+import type { ErrorRequestHandler, Request } from 'express'
 import cookieParser from 'cookie-parser'
 import helmet from 'helmet'
 import { rateLimit } from 'express-rate-limit'
@@ -17,11 +17,14 @@ const port = Number(process.env.PORT ?? 3001)
 if (process.env.TRUST_PROXY === '1') web.set('trust proxy', 1)
 web.disable('x-powered-by')
 web.use(helmet({ contentSecurityPolicy: { directives: { imgSrc: ["'self'", 'data:'], upgradeInsecureRequests: production ? [] : null } }, strictTransportSecurity: production ? undefined : false }))
-web.use('/api', rateLimit({ windowMs: 60_000, limit: 160, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Too many requests. Try again shortly.' } }))
+const isRead = (req: Request) => ['GET', 'HEAD', 'OPTIONS'].includes(req.method)
+const rateOptions = { windowMs: 60_000, standardHeaders: 'draft-8' as const, legacyHeaders: false, message: { error: 'Too many requests. Try again shortly.' } }
+web.use('/api', rateLimit({ ...rateOptions, limit: 600, skip: (req) => !isRead(req) }))
+web.use('/api', rateLimit({ ...rateOptions, limit: 160, skip: isRead }))
 
 web.use('/api', (req, res, next) => {
   res.setHeader('Cache-Control', 'no-store')
-  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next()
+  if (isRead(req)) return next()
   if (req.get('origin') !== origin) return res.status(403).json({ error: 'Request origin is not allowed.' })
   next()
 }, express.json({ limit: '180kb' }), cookieParser(), viewer)

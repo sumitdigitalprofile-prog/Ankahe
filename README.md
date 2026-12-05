@@ -49,7 +49,7 @@ Before a public launch, configure persistent MongoDB and test SMTP delivery agai
 
 ## Editorial sources and assets
 
-- **Brand.** The supplied wordmark and square icon are preserved in [assets/brand](assets/brand/). The site uses smaller WebP derivatives.
+- **Brand.** The supplied Ankahe wordmark, square icon, and Virasat heritage logo are preserved in [assets/brand](assets/brand/). The site serves smaller WebP copies.
 - **Editorial photograph.** The Unsent Letter still life was generated for Ankahe. The prompt describes an ivory handwritten letter and envelopes on a dark oxblood book beside a brass-nib fountain pen, with warm oblique light and no readable writing. [WebP](public/art/unsent-letter.webp)
 - **Mirza Ghalib.** Original Urdu ghazal excerpt; modern translations are excluded. [Rekhta transcription](https://www.rekhta.org/ghazals/dil-e-naadaan-tujhe-huaa-kyaa-hai-mirza-ghalib-ghazals?lang=ur) · [Public-domain historical photograph](https://commons.wikimedia.org/wiki/File:Mirza_Ghalib_(circa_1860-1869).jpg)
 - **Rabindranath Tagore.** Excerpt from the poet’s own English Gitanjali, first published in 1912. [Source text and edition](https://en.wikisource.org/wiki/Gitanjali/35) · [Public-domain 1909 portrait](https://commons.wikimedia.org/wiki/File:Rabindranath_Tagore_in_1909.jpg)

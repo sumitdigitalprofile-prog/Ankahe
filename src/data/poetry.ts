@@ -21,30 +21,10 @@ export interface Poem {
   date?: string
 }
 
-export interface Poet {
-  name: string
-  years: string
-  tradition: string
-  portrait?: string
-  source: string
-}
-
 const art = import.meta.env.BASE_URL + 'art/'
 const ghalib = art + 'ghalib.webp'
 const tagore = art + 'tagore.webp'
 const ghalibSource = 'https://www.rekhta.org/ghazals/dil-e-naadaan-tujhe-huaa-kyaa-hai-mirza-ghalib-ghazals?lang=ur'
-
-export const poets: Poet[] = [
-  { name: 'Mirza Ghalib', years: '1797–1869', tradition: 'Urdu & Persian ghazal', portrait: ghalib, source: 'https://www.rekhta.org/poets/mirza-ghalib' },
-  { name: 'Rabindranath Tagore', years: '1861–1941', tradition: 'Bengali poetry', portrait: tagore, source: 'https://www.nobelprize.org/prizes/literature/1913/tagore/facts/' },
-  { name: 'Kabir', years: '15th century', tradition: 'Bhakti poetry', portrait: art + 'kabir.webp', source: 'https://www.gutenberg.org/ebooks/6519' },
-  { name: 'Mir Taqi Mir', years: '1723–1810', tradition: 'Classical Urdu ghazal', source: 'https://www.rekhta.org/poets/meer-taqi-meer' },
-  { name: 'Allama Iqbal', years: '1877–1938', tradition: 'Urdu & Persian poetry', source: 'https://www.rekhta.org/authors/allama-iqbal/' },
-  { name: 'Gulzar', years: 'Born 1934', tradition: 'Nazm, ghazal & lyric', source: 'https://www.rekhta.org/poets/gulzar' },
-  { name: 'Jaun Elia', years: '1931–2002', tradition: 'Modern Urdu ghazal', source: 'https://www.rekhta.org/poets/jaun-eliya' },
-  { name: 'Faiz Ahmed Faiz', years: '1911–1984', tradition: 'Urdu nazm & ghazal', source: 'https://www.rekhta.org/poets/faiz-ahmad-faiz' },
-  { name: 'Rahat Indori', years: '1950–2020', tradition: 'Urdu ghazal & lyric', source: 'https://www.rekhta.org/poets/rahat-indori' },
-]
 
 export const poems: Poem[] = [
   {
@@ -82,6 +62,50 @@ export const poems: Poem[] = [
     title: 'A place at the table',
     text: 'You never asked how long I’d stay.\nYou moved the sugar bowl\nand gave my cup a place.',
     author: 'Ankahe Editorial', lang: 'en', form: 'Poem', topic: 'Dosti', rights: 'original',
+  },
+  {
+    id: 'hazaaron-khwaahishen',
+    title: 'ہزاروں خواہشیں ایسی',
+    text: 'ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے\nبہت نکلے مرے ارمان لیکن پھر بھی کم نکلے',
+    translations: {
+      hi: 'हज़ारों ख़्वाहिशें ऐसी कि हर एक पर दम निकल जाए।\nकितने अरमान पूरे हुए, मगर फिर भी कम लगे।',
+      en: 'A thousand desires, each enough to take my last breath.\nSo many came true, yet even those were too few.',
+    },
+    author: 'Mirza Ghalib', lang: 'ur', form: 'Ghazal excerpt', topic: 'Khwaab', rights: 'public-domain', portrait: ghalib,
+    source: { label: 'Complete ghazal · Rekhta', url: 'https://www.rekhta.org/ghazals/hazaaron-khvaahishen-aisii-ki-har-khvaahish-pe-dam-nikle-mirza-ghalib-ghazals?lang=ur' },
+  },
+  {
+    id: 'koi-ummeed-bar-nahin-aati',
+    title: 'کوئی امید بر نہیں آتی',
+    text: 'کوئی امید بر نہیں آتی\nکوئی صورت نظر نہیں آتی\n\nموت کا ایک دن معین ہے\nنیند کیوں رات بھر نہیں آتی',
+    translations: {
+      hi: 'कोई उम्मीद पूरी नहीं होती।\nकोई रास्ता नज़र नहीं आता।\n\nमौत का एक दिन तय है।\nफिर रात भर नींद क्यों नहीं आती?',
+      en: 'No hope comes to anything.\nI cannot see a way through.\n\nThe day of death is already fixed.\nWhy, then, can I not sleep all night?',
+    },
+    author: 'Mirza Ghalib', lang: 'ur', form: 'Ghazal excerpt', topic: 'Tanhaai', rights: 'public-domain', portrait: ghalib,
+    source: { label: 'Complete ghazal · Rekhta', url: 'https://www.rekhta.org/ghazals/koii-ummiid-bar-nahiin-aatii-mirza-ghalib-ghazals?lang=ur' },
+  },
+  {
+    id: 'aah-ko-chahiye',
+    title: 'آہ کو چاہیے اک عمر',
+    text: 'آہ کو چاہیے اک عمر اثر ہوتے تک\nکون جیتا ہے تری زلف کے سر ہوتے تک',
+    translations: {
+      hi: 'एक आह को असर करने में एक उम्र लगती है।\nतेरी ज़ुल्फ़ का सिरा पाने तक कौन जीता है?',
+      en: 'A sigh takes a lifetime to have its effect.\nWho lives long enough to reach the end of your tangled hair?',
+    },
+    author: 'Mirza Ghalib', lang: 'ur', form: 'Ghazal excerpt', topic: 'Ishq', rights: 'public-domain', portrait: ghalib,
+    source: { label: 'Complete ghazal · Rekhta', url: 'https://www.rekhta.org/ghazals/aah-ko-chaahiye-ik-umr-asar-hote-tak-mirza-ghalib-ghazals?lang=ur' },
+  },
+  {
+    id: 'ye-na-thi-hamari-qismat',
+    title: 'یہ نہ تھی ہماری قسمت',
+    text: 'یہ نہ تھی ہماری قسمت کہ وصال یار ہوتا\nاگر اور جیتے رہتے یہی انتظار ہوتا',
+    translations: {
+      hi: 'महबूब से मिलना हमारी क़िस्मत में नहीं था।\nकुछ और जीते, तो यही इंतज़ार रहता।',
+      en: 'It was never my fate to be with my beloved.\nHad I lived longer, I would still be waiting.',
+    },
+    author: 'Mirza Ghalib', lang: 'ur', form: 'Ghazal excerpt', topic: 'Mohabbat', rights: 'public-domain', portrait: ghalib,
+    source: { label: 'Complete ghazal · Rekhta', url: 'https://www.rekhta.org/ghazals/ye-na-thii-hamaarii-qismat-ki-visaal-e-yaar-hotaa-mirza-ghalib-ghazals?lang=ur' },
   },
 ]
 

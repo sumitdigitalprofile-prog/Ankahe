@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { startTransition, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Avatar, ErrorNote, Heading } from '../components/UI'
@@ -112,8 +112,10 @@ export function Settings() {
     try {
       if (remove) await api('/account', { method: 'DELETE', body: JSON.stringify({ confirmation: confirm }) })
       else await api('/auth/logout', { method: 'POST' })
-      setUser(null)
-      navigate('/')
+      startTransition(() => {
+        navigate('/', { replace: true })
+        setUser(null)
+      })
     } catch (err) { setError(describe(err)) }
     finally { setBusy(false) }
   }
