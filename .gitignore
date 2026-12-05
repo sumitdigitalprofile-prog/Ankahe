@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.npm-cache/
+*.local
+.env
+.env.*
+!.env.example
+dist-server/
+playwright-report/
+test-results/
+.mongo-test/
