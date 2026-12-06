@@ -1,0 +1,37 @@
+{
+  "browser": {
+    "dclMs": 248.30000001192093,
+    "loadMs": 248.69999998807907,
+    "resourceCount": 29,
+    "lcp": 788,
+    "cls": 0.006592379609743754
+  },
+  "requests": 30,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "load": [
+    {
+      "concurrency": 10,
+      "averageMs": 512.6158700000029,
+      "p95Ms": 531.3940000000002,
+      "errors": 0,
+      "requestsPerSecond": 16.99986400108826
+    },
+    {
+      "concurrency": 50,
+      "averageMs": 2776.793533999999,
+      "p95Ms": 3077.763800000015,
+      "errors": 0,
+      "requestsPerSecond": 15.368333935208499
+    },
+    {
+      "concurrency": 100,
+      "averageMs": 1577.0199100000004,
+      "p95Ms": 1935.9558000000252,
+      "errors": 0,
+      "requestsPerSecond": 44.08889008026878
+    }
+  ]
+}

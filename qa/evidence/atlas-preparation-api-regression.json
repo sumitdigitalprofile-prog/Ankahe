@@ -1,0 +1,316 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\codes\\NEW\\Ankahe\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=audit",
+      "tests/audit-api.spec.ts",
+      "--reporter=list,json",
+      "--output=test-results/atlas-preparation-api"
+    ],
+    "configFile": "D:\\codes\\NEW\\Ankahe\\playwright.config.ts",
+    "rootDir": "D:/codes/NEW/Ankahe/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/atlas-preparation-api",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "reading.spec.ts",
+          "workflows.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/atlas-preparation-api",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "reading.spec.ts",
+          "workflows.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/atlas-preparation-api",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "audit",
+        "name": "audit",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-api.spec.ts",
+          "audit-browser.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/atlas-preparation-api",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-engines.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/atlas-preparation-api",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-engines.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/atlas-preparation-api",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-engines.spec.ts"
+        ],
+        "timeout": 40000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\codes\\NEW\\Ankahe\\test-results\\atlas-preparation-api",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "audit",
+        "testDir": "D:\\codes\\NEW\\Ankahe\\tests",
+        "snapshotDir": "D:\\codes\\NEW\\Ankahe\\tests",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-api.spec.ts",
+          "audit-browser.spec.ts"
+        ],
+        "timeout": 40000,
+        "use": {
+          "baseURL": "http://127.0.0.1:41366",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "audit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node tests/start-api.mjs",
+      "url": "http://127.0.0.1:41366/api/health",
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "audit-api.spec.ts",
+      "file": "audit-api.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "auth rejects invalid inputs, duplicates and foreign origins, and revokes a session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3601,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T10:37:03.627Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "63e944fb844ff4fcfb2b-d6716ac770eca2dd681a",
+          "file": "audit-api.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "publish requests are safe to retry and Unicode search tolerates query spacing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T10:37:07.535Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "63e944fb844ff4fcfb2b-43764f3501b66e832e0e",
+          "file": "audit-api.spec.ts",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "ownership, private library, relationship uniqueness and deletion integrity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T10:37:10.579Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "63e944fb844ff4fcfb2b-a689091e4712d4e36998",
+          "file": "audit-api.spec.ts",
+          "line": 73,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T10:36:11.228Z",
+    "duration": 64064.005999999994,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
