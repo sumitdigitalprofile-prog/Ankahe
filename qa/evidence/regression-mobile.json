@@ -1,0 +1,567 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\codes\\NEW\\Ankahe\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=mobile",
+      "--reporter=list,json",
+      "--output=test-results/audit-regression-mobile"
+    ],
+    "configFile": "D:\\codes\\NEW\\Ankahe\\playwright.config.ts",
+    "rootDir": "D:/codes/NEW/Ankahe/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/audit-regression-mobile",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "reading.spec.ts",
+          "workflows.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/audit-regression-mobile",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "reading.spec.ts",
+          "workflows.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/audit-regression-mobile",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "audit",
+        "name": "audit",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-api.spec.ts",
+          "audit-browser.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/audit-regression-mobile",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-engines.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/audit-regression-mobile",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-engines.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results/audit-regression-mobile",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-engines.spec.ts"
+        ],
+        "timeout": 40000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\codes\\NEW\\Ankahe\\test-results\\audit-regression-mobile",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "mobile",
+        "testDir": "D:\\codes\\NEW\\Ankahe\\tests",
+        "snapshotDir": "D:\\codes\\NEW\\Ankahe\\tests",
+        "testIgnore": [],
+        "testMatch": [
+          "reading.spec.ts",
+          "workflows.spec.ts"
+        ],
+        "timeout": 40000,
+        "use": {
+          "baseURL": "http://127.0.0.1:41491",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "mobile"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node tests/start-api.mjs",
+      "url": "http://127.0.0.1:41491/api/health",
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "reading.spec.ts",
+      "file": "reading.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "reading room, navigation, search and filters",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6118,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:43:38.837Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd28b817daae9d948764-f3a574ae9b275ac7728a",
+          "file": "reading.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "Virasat features the requested poets and connects readers to their work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2998,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:43:46.501Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd28b817daae9d948764-1de4927d667b892c0e05",
+          "file": "reading.spec.ts",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "route transitions, comment anchors, and reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2294,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:43:49.546Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd28b817daae9d948764-b2be948234b87e876e77",
+          "file": "reading.spec.ts",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "postcards export in both sizes with Hindi and Urdu fonts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5277,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:43:51.877Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd28b817daae9d948764-f1c5cebc78312b8ba15d",
+          "file": "reading.spec.ts",
+          "line": 82,
+          "column": 1
+        },
+        {
+          "title": "poem links and postcard downloads work without native sharing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1392,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:43:57.193Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd28b817daae9d948764-9978b6a63693a409c622",
+          "file": "reading.spec.ts",
+          "line": 109,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "workflows.spec.ts",
+      "file": "workflows.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a writer registers, publishes, comments, bookmarks, and edits",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7684,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:43:58.664Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "26aa48cee8983222f549-5f22f95be12dcef3433d",
+          "file": "workflows.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "public access, protected actions, follows, and idempotent reactions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "This check exercises the shared API directly.",
+                  "location": {
+                    "file": "D:\\codes\\NEW\\Ankahe\\tests\\workflows.spec.ts",
+                    "line": 47,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 14,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:44:06.388Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "This check exercises the shared API directly.",
+                      "location": {
+                        "file": "D:\\codes\\NEW\\Ankahe\\tests\\workflows.spec.ts",
+                        "line": 47,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "26aa48cee8983222f549-1a078c54827cfa0c1cd1",
+          "file": "workflows.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "profile settings, uploaded picture, password recovery, sign-in, and account deletion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9237,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:44:06.441Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "26aa48cee8983222f549-79f6862c57785e8a85aa",
+          "file": "workflows.spec.ts",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "moderators can review and hide reported writing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "This checks the shared moderation workflow on desktop.",
+                  "location": {
+                    "file": "D:\\codes\\NEW\\Ankahe\\tests\\workflows.spec.ts",
+                    "line": 136,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 337,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:44:15.718Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "This checks the shared moderation workflow on desktop.",
+                      "location": {
+                        "file": "D:\\codes\\NEW\\Ankahe\\tests\\workflows.spec.ts",
+                        "line": 136,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "26aa48cee8983222f549-73f441c8a1db9d6f409e",
+          "file": "workflows.spec.ts",
+          "line": 135,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T10:43:17.821Z",
+    "duration": 68343.973,
+    "expected": 7,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

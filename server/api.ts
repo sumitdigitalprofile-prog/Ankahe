@@ -51,7 +51,7 @@ api.get('/posts', async (req, res) => {
   const authorList = authors && following ? authors.filter((id) => following.some((other) => String(other) === String(id))) : authors ?? following
   if (authorList) filter.author = { $in: authorList }
   if (input.q) {
-    const pattern = new RegExp(escaped(input.q), 'i')
+    const pattern = new RegExp(escaped(input.q).replace(/\s+/g, '\\s+'), 'i')
     const matches = await User.find({ status: 'active', $or: [{ displayName: pattern }, { username: pattern }] }).distinct('_id')
     filter.$or = [{ title: pattern }, { content: pattern }, { 'translations.hi': pattern }, { 'translations.en': pattern }, { topic: pattern }, { form: pattern }, { author: { $in: matches } }]
   }
@@ -59,19 +59,36 @@ api.get('/posts', async (req, res) => {
     Post.find(filter).sort({ createdAt: -1, _id: -1 }).skip((input.page - 1) * input.limit).limit(input.limit).populate<{ author: UserProfile | null }>(activeAuthor).lean(),
     Post.countDocuments(filter),
   ])
-  res.json({ posts: posts.flatMap((post) => post.author ? [{ ...post, author: publicUser(post.author) }] : []), hasMore: input.page * input.limit < total })
+  res.json({ posts: posts.flatMap((post) => post.author ? [{ ...post, clientRequestId: undefined, author: publicUser(post.author) }] : []), hasMore: input.page * input.limit < total })
 })
 
 api.get('/posts/:id', async (req, res) => {
   const id = read(postKey, req.params.id)
   if (demoIds.has(id)) return res.json({ post: null })
   const post = await findPost(id)
-  res.json({ post: { ...post.toObject(), author: publicUser(post.author!) } })
+  res.json({ post: { ...post.toObject(), clientRequestId: undefined, author: publicUser(post.author!) } })
 })
 
 api.post('/posts', requireUser, async (req, res) => {
-  const { original, ...input } = read(postInput, req.body)
-  const post = await Post.create({ ...input, author: authorId(res) })
+  const { original, clientRequestId, ...input } = read(postInput.extend({ clientRequestId: z.uuid().optional() }), req.body)
+  const author = authorId(res)
+  if (clientRequestId) {
+    const filter = { author, clientRequestId }
+    const createdAt = new Date()
+    let saved
+    try {
+      saved = await Post.findOneAndUpdate(filter, { $setOnInsert: { ...input, ...filter, createdAt, updatedAt: createdAt } }, {
+        upsert: true, returnDocument: 'after', timestamps: false,
+      }).select('_id')
+    } catch (error) {
+      if (!(error instanceof Error && 'code' in error && error.code === 11000)) throw error
+      saved = await Post.findOne(filter).select('_id')
+      if (!saved) throw error
+    }
+    if (!saved) throw new BadRequest(503, 'Ankahe could not confirm publication. Try again.')
+    return res.status(201).json({ id: saved.id })
+  }
+  const post = await Post.create({ ...input, author })
   res.status(201).json({ id: post.id })
 })
 api.patch('/posts/:id', requireUser, async (req, res) => {
@@ -133,7 +150,7 @@ api.get('/library', requireUser, async (req, res) => {
   const items = await Bookmark.find({ user: authorId(res) }).sort({ createdAt: -1, _id: -1 }).skip((page - 1) * limit).limit(limit + 1).lean()
   const ids = items.slice(0, limit).map((item) => String(item.post))
   const saved = await Post.find({ _id: { $in: ids.filter((id) => idPattern.test(id)) }, status: 'public' }).populate<{ author: UserProfile | null }>(activeAuthor).lean()
-  const posts = saved.flatMap((post) => post.author ? [{ ...post, author: publicUser(post.author) }] : [])
+  const posts = saved.flatMap((post) => post.author ? [{ ...post, clientRequestId: undefined, author: publicUser(post.author) }] : [])
   res.json({ ids, posts, hasMore: items.length > limit })
 })
 

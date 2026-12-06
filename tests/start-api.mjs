@@ -21,6 +21,7 @@ let mailEnv = {}
 
 if (mailbox) {
   await mkdir(mailbox, { recursive: true })
+  await writeFile(join(mailbox, 'database-uri.txt'), mongo.getUri())
   smtp = new SMTPServer({
     disabledCommands: ['AUTH', 'STARTTLS'],
     onData(stream, session, done) {
@@ -45,9 +46,10 @@ if (mailbox) {
   await mongoose.disconnect()
 }
 
-const server = spawn(process.execPath, ['dist-server/index.js'], {
+const serverless = process.env.ANKAHE_TEST_SERVERLESS === '1'
+const server = spawn(process.execPath, serverless ? ['--import', 'tsx', 'tests/start-vercel.mjs'] : ['dist-server/index.js'], {
   stdio: 'inherit',
-  env: { ...process.env, ...mailEnv, HOST: '127.0.0.1', PORT: port, NODE_ENV: 'test', SERVE_STATIC: '1', MONGODB_URI: mongo.getUri(), JWT_SECRET: randomBytes(32).toString('hex'), APP_ORIGIN: 'http://127.0.0.1:' + port },
+  env: { ...process.env, ...mailEnv, ...(serverless ? { VERCEL: '1' } : {}), HOST: '127.0.0.1', PORT: port, NODE_ENV: 'test', SERVE_STATIC: '1', MONGODB_URI: mongo.getUri(), JWT_SECRET: randomBytes(32).toString('hex'), APP_ORIGIN: 'http://127.0.0.1:' + port },
 })
 async function stop() {
   if (server.exitCode === null) server.kill()

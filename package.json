@@ -10,7 +10,10 @@
     "preview": "vite preview",
     "dev:api": "node --env-file-if-exists=.env --import tsx server/index.ts",
     "start": "node --env-file-if-exists=.env dist-server/index.js",
-    "test": "npm run build && playwright test --project=desktop && playwright test --project=mobile"
+    "db:check": "node --env-file-if-exists=.env scripts/check-database.mjs",
+    "test": "npm run build && playwright test --project=desktop && playwright test --project=mobile",
+    "test:unit": "node --import tsx --test tests/units.test.ts",
+    "test:audit": "playwright test --project=audit"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -37,6 +40,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.1.0",
     "@types/bcrypt": "^6.0.0",

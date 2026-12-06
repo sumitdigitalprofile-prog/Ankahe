@@ -17,6 +17,7 @@ const poetry = new Schema({
   author: ref,
   title: { type: String, default: '' },
   content: { type: String, required: true },
+  clientRequestId: String,
   lang: { type: String, enum: ['en', 'hi', 'ur', 'hinglish'], required: true },
   form: { type: String, required: true },
   topic: { type: String, required: true },
@@ -27,6 +28,7 @@ const poetry = new Schema({
 }, { timestamps: true })
 poetry.index({ status: 1, createdAt: -1, _id: -1 })
 poetry.index({ author: 1, status: 1, createdAt: -1 })
+poetry.index({ author: 1, clientRequestId: 1 }, { unique: true, partialFilterExpression: { clientRequestId: { $type: 'string' } } })
 
 const comment = new Schema({
   post: { type: String, required: true, index: true },

@@ -1,0 +1,1027 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\codes\\NEW\\Ankahe\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=audit",
+      "--reporter=list,json"
+    ],
+    "configFile": "D:\\codes\\NEW\\Ankahe\\playwright.config.ts",
+    "rootDir": "D:/codes/NEW/Ankahe/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "reading.spec.ts",
+          "workflows.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "reading.spec.ts",
+          "workflows.spec.ts"
+        ],
+        "timeout": 40000
+      },
+      {
+        "outputDir": "D:/codes/NEW/Ankahe/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "audit",
+        "name": "audit",
+        "testDir": "D:/codes/NEW/Ankahe/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-api.spec.ts",
+          "audit-browser.spec.ts"
+        ],
+        "timeout": 40000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\codes\\NEW\\Ankahe\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "audit",
+        "testDir": "D:\\codes\\NEW\\Ankahe\\tests",
+        "snapshotDir": "D:\\codes\\NEW\\Ankahe\\tests",
+        "testIgnore": [],
+        "testMatch": [
+          "audit-api.spec.ts",
+          "audit-browser.spec.ts"
+        ],
+        "timeout": 40000,
+        "use": {
+          "baseURL": "http://127.0.0.1:46537",
+          "channel": "chrome",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "audit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node tests/start-api.mjs",
+      "url": "http://127.0.0.1:46537/api/health",
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "audit-api.spec.ts",
+      "file": "audit-api.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "auth rejects invalid inputs, duplicates and foreign origins, and revokes a session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1905,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:17.026Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "63e944fb844ff4fcfb2b-d6716ac770eca2dd681a",
+          "file": "audit-api.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "publish requests are safe to retry and Unicode search tolerates query spacing",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 676,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"6b13e8e713ba5fabdbb2ca7\u001b[7m3\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"6b13e8e713ba5fabdbb2ca7\u001b[7m4\u001b[27m\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"6b13e8e713ba5fabdbb2ca7\u001b[7m3\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"6b13e8e713ba5fabdbb2ca7\u001b[7m4\u001b[27m\"\u001b[39m\n    at D:\\codes\\NEW\\Ankahe\\tests\\audit-api.spec.ts:58:39",
+                    "location": {
+                      "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-api.spec.ts",
+                      "column": 39,
+                      "line": 58
+                    },
+                    "snippet": " \u001b[90m 56 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m retry \u001b[36mof\u001b[39m retries) {\n \u001b[90m 57 |\u001b[39m       expect(retry\u001b[33m.\u001b[39mok())\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 58 |\u001b[39m       expect((\u001b[36mawait\u001b[39m retry\u001b[33m.\u001b[39mjson())\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mtoBe(original\u001b[33m.\u001b[39mid)\n \u001b[90m    |\u001b[39m                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 59 |\u001b[39m     }\n \u001b[90m 60 |\u001b[39m     \u001b[36mconst\u001b[39m query \u001b[33m=\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mURLSearchParams\u001b[39m({ q\u001b[33m:\u001b[39m \u001b[32m'City   rain (edition)'\u001b[39m\u001b[33m,\u001b[39m author\u001b[33m:\u001b[39m username })\n \u001b[90m 61 |\u001b[39m     \u001b[36mconst\u001b[39m data \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m client\u001b[33m.\u001b[39mget(\u001b[32m'/api/posts?'\u001b[39m \u001b[33m+\u001b[39m query)\u001b[33m.\u001b[39mthen((result) \u001b[33m=>\u001b[39m result\u001b[33m.\u001b[39mjson())"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-api.spec.ts",
+                        "column": 39,
+                        "line": 58
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"6b13e8e713ba5fabdbb2ca7\u001b[7m3\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"6b13e8e713ba5fabdbb2ca7\u001b[7m4\u001b[27m\"\u001b[39m\n\n  56 |     for (const retry of retries) {\n  57 |       expect(retry.ok()).toBe(true)\n> 58 |       expect((await retry.json()).id).toBe(original.id)\n     |                                       ^\n  59 |     }\n  60 |     const query = new URLSearchParams({ q: 'City   rain (edition)', author: username })\n  61 |     const data = await client.get('/api/posts?' + query).then((result) => result.json())\n    at D:\\codes\\NEW\\Ankahe\\tests\\audit-api.spec.ts:58:39"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:19.018Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\codes\\NEW\\Ankahe\\test-results\\audit-api-publish-requests-59370-rch-tolerates-query-spacing-audit\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\codes\\NEW\\Ankahe\\test-results\\audit-api-publish-requests-59370-rch-tolerates-query-spacing-audit\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-api.spec.ts",
+                    "column": 39,
+                    "line": 58
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "63e944fb844ff4fcfb2b-43764f3501b66e832e0e",
+          "file": "audit-api.spec.ts",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "ownership, private library, relationship uniqueness and deletion integrity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:24.377Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "63e944fb844ff4fcfb2b-a689091e4712d4e36998",
+          "file": "audit-api.spec.ts",
+          "line": 73,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "audit-browser.spec.ts",
+      "file": "audit-browser.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "responsive home at 320 pixels",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2837,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m320\u001b[39m\nReceived:    \u001b[31m322\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m320\u001b[39m\nReceived:    \u001b[31m322\u001b[39m\n    at D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts:16:77",
+                    "location": {
+                      "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                      "column": 77,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/'\u001b[39m\u001b[33m,\u001b[39m { waitUntil\u001b[33m:\u001b[39m \u001b[32m'domcontentloaded'\u001b[39m })\n \u001b[90m 15 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'The Reading Room'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m     expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(width)\n \u001b[90m    |\u001b[39m                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m     \u001b[36mconst\u001b[39m navigation \u001b[33m=\u001b[39m width \u001b[33m<=\u001b[39m \u001b[35m760\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'Mobile navigation'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'Main navigation'\u001b[39m\n \u001b[90m 18 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'navigation'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m navigation }))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m 19 |\u001b[39m   })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                        "column": 77,
+                        "line": 16
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m320\u001b[39m\nReceived:    \u001b[31m322\u001b[39m\n\n  14 |     await page.goto('/', { waitUntil: 'domcontentloaded' })\n  15 |     await expect(page.getByRole('heading', { name: 'The Reading Room' })).toBeVisible()\n> 16 |     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)\n     |                                                                             ^\n  17 |     const navigation = width <= 760 ? 'Mobile navigation' : 'Main navigation'\n  18 |     await expect(page.getByRole('navigation', { name: navigation })).toBeVisible()\n  19 |   })\n    at D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts:16:77"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:27.202Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\codes\\NEW\\Ankahe\\test-results\\audit-browser-responsive-home-at-320-pixels-audit\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\codes\\NEW\\Ankahe\\test-results\\audit-browser-responsive-home-at-320-pixels-audit\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                    "column": 77,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-c6a57ba2dc6650b48862",
+          "file": "audit-browser.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "responsive home at 360 pixels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1646,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:34.888Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-a322db8a359653162c5d",
+          "file": "audit-browser.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "responsive home at 375 pixels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1801,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:37.106Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-70172a2e71fa65fc3078",
+          "file": "audit-browser.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "responsive home at 390 pixels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1827,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:38.969Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-9e9fbaa0a14f83e0ec77",
+          "file": "audit-browser.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "responsive home at 414 pixels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1961,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:40.852Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-3ea729393749339868b1",
+          "file": "audit-browser.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "responsive home at 480 pixels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1484,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:42.852Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-74e99025aea1709ec37e",
+          "file": "audit-browser.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "responsive home at 768 pixels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1582,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:44.369Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-634fddf77495aba2b329",
+          "file": "audit-browser.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "responsive home at 1024 pixels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1879,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:45.978Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-31ed72129532675fbcd4",
+          "file": "audit-browser.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "responsive home at 1280 pixels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1974,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:47.915Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-fb2fe942e685c466083a",
+          "file": "audit-browser.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "responsive home at 1440 pixels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2064,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:49.916Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-de7b5fa48b2dfc114a6e",
+          "file": "audit-browser.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "responsive home at 1920 pixels",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1680,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:52.010Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-60c8d9f5da641c2a4bc9",
+          "file": "audit-browser.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "public screens at mobile, tablet, and desktop with accessibility and screenshots",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 160000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 69692,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"320 / 322\",\u001b[39m\n\u001b[31m+   \"320 /explore 322\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"320 / 322\",\u001b[39m\n\u001b[31m+   \"320 /explore 322\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts:45:20",
+                    "location": {
+                      "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                      "column": 20,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m   \u001b[36mawait\u001b[39m writeFile(join(evidence\u001b[33m,\u001b[39m \u001b[32m'accessibility.json'\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(violations\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\n \u001b[90m 44 |\u001b[39m   \u001b[36mawait\u001b[39m writeFile(join(evidence\u001b[33m,\u001b[39m \u001b[32m'overflow.json'\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(overflow\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m   expect(overflow)\u001b[33m.\u001b[39mtoEqual([])\n \u001b[90m    |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m \u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mvalues(violations)\u001b[33m.\u001b[39mflat()\n \u001b[90m 47 |\u001b[39m   expect(open)\u001b[33m.\u001b[39mtoEqual([])\n \u001b[90m 48 |\u001b[39m })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                        "column": 20,
+                        "line": 45
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"320 / 322\",\u001b[39m\n\u001b[31m+   \"320 /explore 322\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  43 |   await writeFile(join(evidence, 'accessibility.json'), JSON.stringify(violations, null, 2))\n  44 |   await writeFile(join(evidence, 'overflow.json'), JSON.stringify(overflow, null, 2))\n> 45 |   expect(overflow).toEqual([])\n     |                    ^\n  46 |   const open = Object.values(violations).flat()\n  47 |   expect(open).toEqual([])\n  48 | })\n    at D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts:45:20"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:35:53.749Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\codes\\NEW\\Ankahe\\test-results\\audit-browser-public-scree-1d93d-cessibility-and-screenshots-audit\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\codes\\NEW\\Ankahe\\test-results\\audit-browser-public-scree-1d93d-cessibility-and-screenshots-audit\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                    "column": 20,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-67cd1f2c3b1ed80190c3",
+          "file": "audit-browser.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "keyboard focus, invalid routes, and recovery from an interrupted connection",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11506,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Retry connection' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Retry connection' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Retry connection' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Retry connection' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Retry connection' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Retry connection' })\u001b[22m\n\n    at D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts:58:72",
+                    "location": {
+                      "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                      "column": 72,
+                      "line": 58
+                    },
+                    "snippet": " \u001b[90m 56 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/api/auth/me'\u001b[39m\u001b[33m,\u001b[39m (route) \u001b[33m=>\u001b[39m route\u001b[33m.\u001b[39mabort())\n \u001b[90m 57 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/write'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 58 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Retry connection'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 59 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39munroute(\u001b[32m'**/api/auth/me'\u001b[39m)\n \u001b[90m 60 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Retry connection'\u001b[39m })\u001b[33m.\u001b[39mclick()\n \u001b[90m 61 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Welcome back'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                        "column": 72,
+                        "line": 58
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Retry connection' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Retry connection' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Retry connection' })\u001b[22m\n\n\n  56 |   await page.route('**/api/auth/me', (route) => route.abort())\n  57 |   await page.goto('/write')\n> 58 |   await expect(page.getByRole('button', { name: 'Retry connection' })).toBeVisible()\n     |                                                                        ^\n  59 |   await page.unroute('**/api/auth/me')\n  60 |   await page.getByRole('button', { name: 'Retry connection' }).click()\n  61 |   await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible()\n    at D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts:58:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:37:32.469Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\codes\\NEW\\Ankahe\\test-results\\audit-browser-keyboard-foc-3e4b6-m-an-interrupted-connection-audit\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\codes\\NEW\\Ankahe\\test-results\\audit-browser-keyboard-foc-3e4b6-m-an-interrupted-connection-audit\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                    "column": 72,
+                    "line": 58
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-e491eb7e2486bda4d43a",
+          "file": "audit-browser.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "hi postcard export matrix matches the live canvas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9290,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:37:51.196Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-a05b3bcfa6dd9ff2797b",
+          "file": "audit-browser.spec.ts",
+          "line": 71,
+          "column": 3
+        },
+        {
+          "title": "ur postcard export matrix matches the live canvas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7517,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:38:01.167Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-b629fc6d34cc3f90942d",
+          "file": "audit-browser.spec.ts",
+          "line": 71,
+          "column": 3
+        },
+        {
+          "title": "postcard fetch failure is recoverable and ineligible poems stay closed",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 40000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5776,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert')\nExpected substring: \u001b[32m\"\u001b[7mPostcard preview could \u001b[27mnot be \u001b[7mprepar\u001b[27med\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mThe source image can\u001b[27mnot be \u001b[7mdecod\u001b[27med\u001b[7m.\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n\u001b[2m    13 × locator resolved to <div role=\"alert\" class=\"error-note\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"The source image cannot be decoded.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert')\nExpected substring: \u001b[32m\"\u001b[7mPostcard preview could \u001b[27mnot be \u001b[7mprepar\u001b[27med\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mThe source image can\u001b[27mnot be \u001b[7mdecod\u001b[27med\u001b[7m.\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n\u001b[2m    13 × locator resolved to <div role=\"alert\" class=\"error-note\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"The source image cannot be decoded.\"\u001b[22m\n\n    at D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts:98:41",
+                    "location": {
+                      "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                      "column": 41,
+                      "line": 98
+                    },
+                    "snippet": " \u001b[90m  96 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/art/paper.svg'\u001b[39m\u001b[33m,\u001b[39m (route) \u001b[33m=>\u001b[39m route\u001b[33m.\u001b[39mabort())\n \u001b[90m  97 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/poems/the-unsent-letter/postcard'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  98 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Postcard preview could not be prepared'\u001b[39m)\n \u001b[90m     |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  99 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Download PNG'\u001b[39m }))\u001b[33m.\u001b[39mtoBeDisabled()\n \u001b[90m 100 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39munroute(\u001b[32m'**/art/paper.svg'\u001b[39m)\n \u001b[90m 101 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Retry preview'\u001b[39m })\u001b[33m.\u001b[39mclick()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                        "column": 41,
+                        "line": 98
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert')\nExpected substring: \u001b[32m\"\u001b[7mPostcard preview could \u001b[27mnot be \u001b[7mprepar\u001b[27med\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mThe source image can\u001b[27mnot be \u001b[7mdecod\u001b[27med\u001b[7m.\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert')\u001b[22m\n\u001b[2m    13 × locator resolved to <div role=\"alert\" class=\"error-note\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"The source image cannot be decoded.\"\u001b[22m\n\n\n   96 |   await page.route('**/art/paper.svg', (route) => route.abort())\n   97 |   await page.goto('/poems/the-unsent-letter/postcard')\n>  98 |   await expect(page.getByRole('alert')).toContainText('Postcard preview could not be prepared')\n      |                                         ^\n   99 |   await expect(page.getByRole('button', { name: 'Download PNG' })).toBeDisabled()\n  100 |   await page.unroute('**/art/paper.svg')\n  101 |   await page.getByRole('button', { name: 'Retry preview' }).click()\n    at D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts:98:41"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:38:08.709Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\codes\\NEW\\Ankahe\\test-results\\audit-browser-postcard-fet-16e3b-neligible-poems-stay-closed-audit\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\codes\\NEW\\Ankahe\\test-results\\audit-browser-postcard-fet-16e3b-neligible-poems-stay-closed-audit\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\codes\\NEW\\Ankahe\\tests\\audit-browser.spec.ts",
+                    "column": 41,
+                    "line": 98
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-72af099f69cd4e5ade3a",
+          "file": "audit-browser.spec.ts",
+          "line": 95,
+          "column": 1
+        },
+        {
+          "title": "local browsing timing and bounded concurrent read load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 70000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "audit",
+              "projectName": "audit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6554,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:38:18.795Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5f021a4423cafdf63e9-0f2c656ed9f9e01e8953",
+          "file": "audit-browser.spec.ts",
+          "line": 127,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T10:34:56.409Z",
+    "duration": 215790.995,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

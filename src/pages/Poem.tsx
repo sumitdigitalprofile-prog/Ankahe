@@ -104,6 +104,7 @@ export function Write({ editing = false }: { editing?: boolean }) {
 }
 
 function Editor({ poem }: { poem?: Poem }) {
+  const [clientRequestId] = useState(() => globalThis.crypto?.randomUUID?.())
   const navigate = useNavigate()
   const { user } = useAccount()
   const [title, setTitle] = useState(poem?.draftTitle ?? '')
@@ -123,7 +124,7 @@ function Editor({ poem }: { poem?: Poem }) {
     try {
       const result = await api<{ id: string }>(poem ? '/posts/' + poem.id : '/posts', {
         method: poem ? 'PATCH' : 'POST',
-        body: JSON.stringify({ title, content, lang, form, topic, postcard, original, translations: lang === 'ur' ? translations : {} }),
+        body: JSON.stringify({ title, content, lang, form, topic, postcard, original, translations: lang === 'ur' ? translations : {}, clientRequestId: poem ? undefined : clientRequestId }),
       })
       navigate('/poems/' + (poem?.id ?? result.id))
     } catch (err) { setError(describe(err)) }

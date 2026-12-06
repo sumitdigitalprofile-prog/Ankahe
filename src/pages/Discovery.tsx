@@ -50,7 +50,7 @@ const tabs: { id: Feed; label: string }[] = [
 export function Home() {
   const [feed, setFeed] = useState<Feed>('for-you')
   const [page, setPage] = useState(1)
-  const { user, connected } = useAccount()
+  const { user, connected, pending } = useAccount()
   const resource = useResource<PageData>(connected && feed !== 'classics' && (feed !== 'following' || user) ? '/posts?feed=' + feed + '&page=' + page : null)
   const community = resource.data?.posts.map(toPoem) ?? []
   const curated = page === 1 && feed !== 'following' ? filterPoems('', null, feed === 'classics') : []
@@ -66,9 +66,9 @@ export function Home() {
         {tabs.map((tab) => <button key={tab.id} type="button" aria-pressed={feed === tab.id} onClick={() => { setFeed(tab.id); setPage(1) }}>{tab.label}</button>)}
       </div>
       <ErrorNote message={resource.error} />
-      {feed === 'following' && !user ? <Empty title="Following"><p>Sign in to read poems from the writers you follow.</p><SignInLink from="/" /></Empty> :
+      {feed !== 'classics' && (pending || resource.pending) ? <p className="empty-state feed-loading" role="status">Opening the feed…</p> :
+        feed === 'following' && !user ? <Empty title="Following"><p>Sign in to read poems from the writers you follow.</p><SignInLink from="/" /></Empty> :
         all.length > 0 ? all.map((poem) => <PoemCard key={poem.id} poem={poem} />) :
-        resource.pending ? <p role="status">Opening the feed…</p> :
         <Empty title="A quiet shelf"><p>Find writers to follow in <Link to="/explore">Explore</Link>.</p></Empty>}
       <Pagination page={page} hasMore={resource.data?.hasMore} onPage={setPage} />
     </section>

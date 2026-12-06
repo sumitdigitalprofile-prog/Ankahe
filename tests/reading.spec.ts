@@ -106,6 +106,60 @@ test('postcards export in both sizes with Hindi and Urdu fonts', async ({ page }
   await expect(download).toBeDisabled()
 })
 
+test('postcard translations appear in the preview and exported PNG', async ({ page }, testInfo) => {
+  await page.addInitScript(() => {
+    const entries = new WeakMap<HTMLCanvasElement, string[]>()
+    const fill = CanvasRenderingContext2D.prototype.fillText
+    CanvasRenderingContext2D.prototype.fillText = function (text, x, y, maxWidth?) {
+      const lines = entries.get(this.canvas) ?? []
+      lines.push(text)
+      entries.set(this.canvas, lines)
+      fill.call(this, text, x, y, maxWidth)
+    }
+    const encode = HTMLCanvasElement.prototype.toBlob
+    HTMLCanvasElement.prototype.toBlob = function (callback, type, quality) {
+      const lines = entries.get(this)
+      if (lines) document.documentElement.dataset.postcardText = lines.join('\n')
+      encode.call(this, callback, type, quality)
+    }
+  })
+  await page.goto('/poems/dil-e-nadaan/postcard')
+  const translation = page.getByRole('combobox', { name: 'Translation' })
+  const canvas = page.getByRole('img', { name: /Preview of/ })
+  const save = page.getByRole('button', { name: 'Download PNG' })
+  const original = 'دل ناداں تجھے ہوا کیا ہے'
+  const hindi = 'ऐ नादान दिल, तुझे क्या हुआ है?'
+  const english = 'Naive heart, what has happened to you?'
+  const drawn = page.locator('html')
+
+  await expect(translation).toHaveValue('original')
+  await translation.selectOption('hi')
+  await expect(save).toBeEnabled()
+  await expect(drawn).toHaveAttribute('data-postcard-text', new RegExp(original + '.*Hindi translation.*' + hindi.slice(0, 12), 's'))
+  const [file] = await Promise.all([page.waitForEvent('download'), save.click()])
+  const preview = await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL().split(',')[1])
+  expect(await readFile((await file.path())!)).toEqual(Buffer.from(preview, 'base64'))
+  await file.saveAs(testInfo.outputPath('urdu-and-hindi.png'))
+
+  await page.getByRole('checkbox', { name: 'Include original text' }).uncheck()
+  await translation.selectOption('en')
+  await page.getByLabel('Format').selectOption('story')
+  await expect(save).toBeEnabled()
+  await expect(canvas).toHaveAttribute('height', '1920')
+  await expect(drawn).toHaveAttribute('data-postcard-text', /English translation.*Naive heart/s)
+  await expect(drawn).not.toHaveAttribute('data-postcard-text', new RegExp(original))
+  await page.getByRole('checkbox', { name: english }).uncheck()
+  await expect(save).toBeEnabled()
+  await expect(drawn).not.toHaveAttribute('data-postcard-text', /Naive heart/)
+  await page.getByRole('checkbox', { name: 'What remedy is there for this pain?' }).uncheck()
+  await expect(page.getByRole('alert')).toContainText('Select at least one line.')
+  await expect(save).toBeDisabled()
+
+  await page.goto('/poems/khidki-par-shaam/postcard')
+  await expect(save).toBeEnabled()
+  await expect(translation).toHaveCount(0)
+})
+
 test('poem links and postcard downloads work without native sharing', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })

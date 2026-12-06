@@ -9,3 +9,5 @@ dist-server/
 playwright-report/
 test-results/
 .mongo-test/
+.qa-browsers/
+.vercel/

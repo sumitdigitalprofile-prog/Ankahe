@@ -43,6 +43,8 @@ Vite can serve the original editorial poems, public-domain excerpts, Virasat, an
 
 ## Hosting
 
+For Vercel with MongoDB Atlas, use the [deployment setup](deploy/README.md). The repository includes a Vercel API entry, frontend routing configuration, private environment template, and `npm run db:check` to verify database connectivity.
+
 Build with `npm run build`. Set production environment variables, including `NODE_ENV=production` and the HTTPS `APP_ORIGIN`, then run `npm start` from the repository root. Express serves both `dist/` and the API. If the frontend and backend are hosted separately, proxy `/api` through the public frontend origin to preserve the session and origin checks.
 
 Before a public launch, configure persistent MongoDB and test SMTP delivery against your domain. Review the starter policies and rights records for your launch jurisdictions, and verify native image sharing on supported devices. Privacy-focused analytics are deferred until launch.
