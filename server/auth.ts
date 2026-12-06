@@ -8,13 +8,14 @@ import nodemailer from 'nodemailer'
 import { z } from 'zod'
 import { Recovery, Session, User } from './models.js'
 import { BadRequest, read, viewerUser } from './validation.js'
+import { vercelRateOptions } from './rate-limit.js'
 
 const cookieName = 'ankahe_session'
 const week = 7 * 24 * 60 * 60 * 1000
 const auth = Router()
 const secret = process.env.JWT_SECRET ?? ''
 const cookie = { httpOnly: true, sameSite: 'lax' as const, secure: process.env.NODE_ENV === 'production', path: '/' }
-const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Too many attempts. Try again later.' } })
+const loginLimiter = rateLimit({ ...vercelRateOptions, windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: 'Too many attempts. Try again later.' } })
 const password = z.string().min(10).max(72).refine((text) => Buffer.byteLength(text, 'utf8') <= 72, 'Use at most 72 UTF-8 bytes.')
 const email = z.email().max(254).toLowerCase()
 const digest = (token: string) => createHash('sha256').update(token).digest('hex')

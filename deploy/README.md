@@ -27,7 +27,7 @@ Create or select the Vercel project and import the reviewed GitHub branch. Revie
 | Health path | `/api/health` |
 | Website address | Use the assigned HTTPS Vercel URL or a verified custom domain. |
 
-Enter the values in [production.env.example](production.env.example) through Vercel's private environment settings for the intended deployment environment. Set `APP_ORIGIN` to the exact HTTPS website origin with no trailing slash, then redeploy after changing environment values. A preview URL needs its own matching origin. Generate `JWT_SECRET` with a password manager or `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"` and store it privately. Configure `TRUST_PROXY=1` only for a verified single-proxy setup. The function receives the same `/api/*` paths used by the browser. Vercel serves the built static files and client-route fallback separately.
+Enter the values in [production.env.example](production.env.example) through Vercel's private environment settings for the intended deployment environment. Set `APP_ORIGIN` to the exact HTTPS website origin with no trailing slash, then redeploy after changing environment values. A preview URL needs its own matching origin. Generate `JWT_SECRET` with a password manager or `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"` and store it privately. On Vercel, the application trusts one platform proxy and uses the client IP from Vercel's overwritten `X-Forwarded-For` header for both API and authentication rate limits. IPv6 keys use the rate limiter's subnet grouping. Traditional Node deployments can use `TRUST_PROXY=1` for a verified single-proxy setup. The function receives the same `/api/*` paths used by the browser. Vercel serves the built static files and client-route fallback separately.
 
 Configure SMTP and a verified sender for password recovery. SMTP port 25 is blocked by Vercel. Confirm support for your provider's authenticated SMTP endpoint. Choose a function region near the Atlas cluster after reviewing region availability. Atlas network access needs the deployment's outbound IPs or an approved networking configuration.
 
@@ -38,6 +38,12 @@ The existing application rate limits are per worker. Multiple Vercel workers hav
 The production build passed locally. Ten existing desktop workflows passed through the Vercel handler export using disposable MongoDB and SMTP services. Three API and database checks passed through the conventional Node entry, including concurrent writes and retry safety. `npm run db:check` successfully pinged the disposable database. [Handler results](../qa/evidence/vercel-handler-regression.json), [API results](../qa/evidence/atlas-preparation-api-regression.json)
 
 The account session available during setup displayed the Atlas sign-in page. An Atlas cluster connection, a Vercel project and email credentials are still needed. The deployed routing and persistent Atlas storage remain unverified until those services are connected.
+
+## Live deployment follow-up
+
+The website at `https://ankahe-seven.vercel.app` serves the frontend. Its API returned HTTP 500 and the supplied Vercel logs showed `MongooseServerSelectionError`. Database reachability remains unresolved. Confirm the Atlas IP access list and the production connection configuration before verifying registration.
+
+The same logs showed rate limiter proxy-header warnings. The proxy configuration fix passed the production build, four Node checks including a proxy regression, and three authentication/database checks through the local Vercel handler. These used disposable data. [API regression](../qa/evidence/vercel-proxy-api-regression.json)
 
 ## Local verification
 

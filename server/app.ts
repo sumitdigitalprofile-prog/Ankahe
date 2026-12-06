@@ -8,15 +8,16 @@ import { api } from './api.js'
 import { auth, checkSecret, viewer } from './auth.js'
 import { BadRequest } from './validation.js'
 import { connectDatabase } from './database.js'
+import { vercelRateOptions } from './rate-limit.js'
 
 const web = express()
 const production = process.env.NODE_ENV === 'production'
 const origin = process.env.APP_ORIGIN ?? 'http://localhost:5173'
-if (process.env.TRUST_PROXY === '1') web.set('trust proxy', 1)
+if (process.env.VERCEL === '1' || process.env.TRUST_PROXY === '1') web.set('trust proxy', 1)
 web.disable('x-powered-by')
 web.use(helmet({ contentSecurityPolicy: { directives: { imgSrc: ["'self'", 'data:'], upgradeInsecureRequests: production ? [] : null } }, strictTransportSecurity: production ? undefined : false }))
 const isRead = (req: Request) => ['GET', 'HEAD', 'OPTIONS'].includes(req.method)
-const rateOptions = { windowMs: 60_000, standardHeaders: 'draft-8' as const, legacyHeaders: false, message: { error: 'Too many requests. Try again shortly.' } }
+const rateOptions = { ...vercelRateOptions, windowMs: 60_000, standardHeaders: 'draft-8' as const, legacyHeaders: false, message: { error: 'Too many requests. Try again shortly.' } }
 web.use('/api', rateLimit({ ...rateOptions, limit: 600, skip: (req) => !isRead(req) }))
 web.use('/api', rateLimit({ ...rateOptions, limit: 160, skip: isRead }))
 
